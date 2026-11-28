@@ -8,6 +8,9 @@
 
 Health monitoring and safe remediation for a fleet of **AI accelerator servers**, deployed three ways: Ansible + systemd on bare metal, a Docker container, and a Kubernetes DaemonSet. Every path is exercised end to end in CI.
 
+![Terminal output: tests, node health check and fleet drain report](docs/img/demo.webp)
+<sub>Real output: the test suite, the agent checking one node, and the fleet report for an 8-node simulated fleet (dry run, nothing is drained).</sub>
+
 ```
 $ python -m fleetcheck check --config examples/config.yml     # example output from a lab node
 overall: WARN
