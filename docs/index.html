@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cluster-ops-toolkit · Adham Abdalla</title>
+<meta name="description" content="Health monitoring and safe drain automation for AI accelerator servers: Python agent with Prometheus metrics, Ansible roles, Docker, Kubernetes DaemonSet and CI/CD.">
+<style>
+:root{--fg:#1f2328;--mu:#59636e;--bd:#d1d9e0;--bg:#fff;--sub:#f6f8fa;--ac:#0969da}*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--fg);background:var(--sub)}header{background:#0d1117;color:#f0f6fc;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:#f0f6fc;text-decoration:none}header .who{font-size:15px;opacity:.85}header .who b{opacity:1}header .btn{border:1px solid #3d444d;border-radius:6px;padding:6px 14px;font-size:14px;background:#212830}header .btn:hover{background:#2a313c}main{max-width:980px;margin:28px auto;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:32px 40px}h1,h2,h3{line-height:1.25;margin:1.4em 0 .6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--bd);padding-bottom:.3em}h2{font-size:1.5em;border-bottom:1px solid var(--bd);padding-bottom:.3em}a{color:var(--ac)}img{max-width:100%}p img{vertical-align:middle}code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(175,184,193,.2);padding:.2em .4em;border-radius:6px}pre{background:var(--sub);border:1px solid var(--bd);border-radius:6px;padding:14px;overflow:auto;line-height:1.45}pre code{background:none;padding:0;font-size:85%}table{border-collapse:collapse;display:block;overflow:auto;margin:1em 0}th,td{border:1px solid var(--bd);padding:6px 13px}th{background:var(--sub)}tr:nth-child(2n) td{background:#fbfcfd}blockquote{margin:0;padding:0 1em;color:var(--mu);border-left:.25em solid var(--bd)}sub{color:var(--mu);font-size:13px}.markdown-heading{position:relative}a.anchor{display:none}footer{text-align:center;color:var(--mu);font-size:14px;padding:0 16px 40px}footer a{color:var(--mu)}@media(max-width:700px){main{padding:20px;margin:12px;border-radius:8px}}
+</style></head><body>
+<header><a class="who" href="https://github.com/adham-abdalla"><b>Adham Abdalla</b> / cluster-ops-toolkit</a><a class="btn" href="https://github.com/adham-abdalla/cluster-ops-toolkit">View source on GitHub</a></header>
+<main>
+<h1 dir="auto">cluster-ops-toolkit</h1>
+<p dir="auto"><a href="https://github.com/adham-abdalla/cluster-ops-toolkit/actions/workflows/ci.yml"><img src="https://github.com/adham-abdalla/cluster-ops-toolkit/actions/workflows/ci.yml/badge.svg" alt="CI/CD" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/746f158a33df31822312569febbd1ebd43d6603b3e7ada4f717e3ce36f5c2cc3/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f507974686f6e2d332e3130253230253743253230332e31322d333737364142"><img src="https://camo.githubusercontent.com/746f158a33df31822312569febbd1ebd43d6603b3e7ada4f717e3ce36f5c2cc3/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f507974686f6e2d332e3130253230253743253230332e31322d333737364142" alt="Python" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c9a66869aef2f0f723677cbb8637dbd0355df145365bff2616baa3836e08a80f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f416e7369626c652d6964656d706f74656e742d454530303030"><img src="https://camo.githubusercontent.com/c9a66869aef2f0f723677cbb8637dbd0355df145365bff2616baa3836e08a80f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f416e7369626c652d6964656d706f74656e742d454530303030" alt="Ansible" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/9beab317c7c2490656ee782f48f48dcb725c2b711d7cc7d21ae39379ebd9410c/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f446f636b65722d6e6f6e2d2d726f6f742d323439364544"><img src="https://camo.githubusercontent.com/9beab317c7c2490656ee782f48f48dcb725c2b711d7cc7d21ae39379ebd9410c/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f446f636b65722d6e6f6e2d2d726f6f742d323439364544" alt="Docker" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6a9472217b41e4020ca5e50618e01f79cc0296b593ec7dac09b08d8820dbadc0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4b756265726e657465732d4461656d6f6e5365742d333236434535"><img src="https://camo.githubusercontent.com/6a9472217b41e4020ca5e50618e01f79cc0296b593ec7dac09b08d8820dbadc0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4b756265726e657465732d4461656d6f6e5365742d333236434535" alt="Kubernetes" style="max-width: 100%;"></a></p>
+<p dir="auto">Health monitoring and safe remediation for a fleet of <strong>AI accelerator servers</strong>, deployed three ways: Ansible + systemd on bare metal, a Docker container, and a Kubernetes DaemonSet. Every path is exercised end to end in CI.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="img/demo.webp"><img src="img/demo.webp" alt="Terminal output: tests, node health check and fleet drain report" style="max-width: 100%;"></a><br>
+<sub>Real output: the test suite, the agent checking one node, and the fleet report for an 8-node simulated fleet (dry run, nothing is drained).</sub></p>
+<pre class="notranslate"><code class="notranslate">$ python -m fleetcheck check --config examples/config.yml     # example output from a lab node
+overall: WARN
+  OK    memory                       41.2% of RAM in use
+  OK    load                         5-min load 0.31 per CPU
+  OK    disk:/                       / 38.0% full
+  OK    accelerators:count           4/4 cards visible
+  OK    accel:0:temp                 card 0 at 61.5 °C
+  WARN  accel:2:eth                  card 2 ethernet link errors 2
+  ...
+</code></pre>
+<h2 dir="auto">What's in it</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">fleetcheck/</code> agent (Python, stdlib + PyYAML)</td>
+<td>Reads <code class="notranslate">/proc</code> and <code class="notranslate">/sys</code> (memory, load per CPU, disk, NIC errors, uptime) and accelerator cards through a vendor CLI that prints JSON (temperature, power, clock, inter-card Ethernet errors, status). Evaluates thresholds into OK/WARN/CRIT. Serves <code class="notranslate">/healthz</code>, <code class="notranslate">/status</code> (JSON) and <code class="notranslate">/metrics</code> (Prometheus). One broken probe is reported, it does not hide the others.</td>
+</tr>
+<tr>
+<td><code class="notranslate">fleetcheck report</code> + <code class="notranslate">scripts/fleet-report.sh</code></td>
+<td>Collects <code class="notranslate">/status</code> from every node, prints a fleet table and decides what to drain: CRIT now, or WARN three reports in a row. Never drains more than 25% of the fleet in one pass. Dry run by default; <code class="notranslate">--apply</code> runs <code class="notranslate">kubectl cordon</code> / <code class="notranslate">drain</code>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">ansible/</code></td>
+<td><code class="notranslate">common</code> role (packages, sysctl, service account) and <code class="notranslate">fleetcheck</code> role (code, config template, hardened systemd unit, health check after deploy). Inventory grouped by hardware generation.</td>
+</tr>
+<tr>
+<td><code class="notranslate">Dockerfile</code></td>
+<td>Non-root (65534), works with <code class="notranslate">--read-only</code>, built-in <code class="notranslate">HEALTHCHECK</code>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">k8s/</code></td>
+<td>Kustomize: Namespace, ConfigMap, DaemonSet (read-only <code class="notranslate">/proc</code> + <code class="notranslate">/sys</code> hostPath mounts, all capabilities dropped, resource limits, liveness/readiness probes, tolerates every taint so drained nodes keep reporting), Service.</td>
+</tr>
+<tr>
+<td><code class="notranslate">docs/RUNBOOK.md</code></td>
+<td>What each alert means, first steps, and whether to drain.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">CI/CD pipeline</h2>
+<pre class="notranslate"><code class="notranslate">lint ──► test ──┬──► ansible-deploy ──┐
+                ├──► container ───────┼──► publish image to GHCR (main only)
+                └──► kubernetes ──────┘
+</code></pre>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Job</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lint</td>
+<td>ruff, shellcheck, <code class="notranslate">ansible-playbook --syntax-check</code>, <code class="notranslate">kubectl kustomize</code> renders</td>
+</tr>
+<tr>
+<td>test</td>
+<td>19 pytest tests on Python 3.10 and 3.12: probes against fake <code class="notranslate">/proc</code> trees, every threshold, broken-probe isolation, HTTP endpoints and Prometheus format, drain policy, the bash script in dry-run mode</td>
+</tr>
+<tr>
+<td>ansible-deploy</td>
+<td>The playbook deploys the agent <strong>to the CI runner itself</strong> as a systemd service, then runs again and must report <code class="notranslate">changed=0</code> (idempotency). Then <code class="notranslate">/status</code> must show 4 cards.</td>
+</tr>
+<tr>
+<td>container</td>
+<td>Builds the image, runs it read-only against the host's <code class="notranslate">/proc</code>, waits for Docker's health check, scrapes <code class="notranslate">/metrics</code>, confirms it is not running as root.</td>
+</tr>
+<tr>
+<td>kubernetes</td>
+<td>Creates a <strong>kind</strong> cluster, loads the image, applies the manifests, waits for the DaemonSet rollout, scrapes through the Service and runs the fleet report against it.</td>
+</tr>
+<tr>
+<td>publish</td>
+<td>Pushes <code class="notranslate">ghcr.io/adham-abdalla/fleetcheck:latest</code> and <code class="notranslate">:&lt;sha&gt;</code> only after all three deploy paths pass.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">Run it</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">pip install pyyaml pytest
+python -m pytest                                   <span class="pl-c"><span class="pl-c">#</span> 19 tests</span>
+python -m fleetcheck check --config examples/config.yml
+python -m fleetcheck serve --config examples/config.yml --port 9105
+curl localhost:9105/metrics
+
+<span class="pl-c"><span class="pl-c">#</span> bare metal / VMs</span>
+<span class="pl-c1">cd</span> ansible <span class="pl-k">&amp;&amp;</span> ansible-playbook -i inventory.example.ini site.yml --check --diff
+
+<span class="pl-c"><span class="pl-c">#</span> Kubernetes</span>
+kubectl apply -k k8s <span class="pl-k">&amp;&amp;</span> kubectl -n fleetcheck rollout status ds/fleetcheck
+
+<span class="pl-c"><span class="pl-c">#</span> fleet report (dry run)</span>
+bash scripts/fleet-report.sh -f nodes.txt</pre></div>
+<h2 dir="auto">Design choices</h2>
+<ul dir="auto">
+<li><strong>Probes take a root path.</strong> Tests build a fake <code class="notranslate">/proc</code> and <code class="notranslate">/sys</code> in a temp folder; containers read the host's through <code class="notranslate">/host</code>. Same code everywhere.</li>
+<li><strong>The vendor CLI is a seam.</strong> Accelerator data comes from any command that prints <code class="notranslate">{"devices": [...]}</code>, so the agent does not link against a driver library. <code class="notranslate">examples/devices.json</code> is a snapshot used by the demos and CI.</li>
+<li><strong>Remediation is conservative.</strong> WARN has to persist, CRIT drains, a fleet-wide fraction caps the blast radius, and nothing runs without <code class="notranslate">--apply</code>.</li>
+<li><strong>Least privilege.</strong> systemd unit with <code class="notranslate">ProtectSystem=strict</code>, <code class="notranslate">NoNewPrivileges</code>; container non-root and read-only; pod drops all capabilities and mounts host paths read-only.</li>
+</ul>
+<h2 dir="auto">License</h2>
+<p dir="auto">MIT</p>
+</main>
+<footer>Built by Adham Abdalla · <a href="https://github.com/adham-abdalla">GitHub</a> · <a href="https://www.linkedin.com/in/adham-abdalla-4417aa338">LinkedIn</a></footer>
+</body></html>
